@@ -7,7 +7,8 @@ import { liveProductByNumber, loadPublicPage, publicProduct } from "@/lib/public
 import { formatRupiah } from "@/lib/rupiah";
 import { isCommercePlatform, platformLabel } from "@/lib/commerce-platforms";
 import { cssUrl } from "@/lib/css-url";
-import { AffiliateNote, BuyButton, Price, Thumb, TrackView, discount } from "../../public-profile-content";
+import { discountPercent as discount } from "@/lib/products";
+import { AffiliateNote, BuyButton, Price, Thumb, TrackView } from "../../public-profile-content";
 
 type Params = { params: Promise<{ slug: string; no: string }> };
 
