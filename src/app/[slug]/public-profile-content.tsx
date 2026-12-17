@@ -6,7 +6,7 @@ import { PlatformIcon } from "@/components/platform-icon";
 import { LinkIcon } from "@/components/link-icon";
 import { formatRupiah } from "@/lib/rupiah";
 import { isCommercePlatform, platformColor, platformLabel, buyColor } from "@/lib/commerce-platforms";
-import { formatEndDate } from "@/lib/products";
+import { discountPercent as discount, formatEndDate } from "@/lib/products";
 import type { Locale } from "@/lib/i18n";
 import { cssUrl } from "@/lib/css-url";
 
@@ -18,7 +18,6 @@ type Product = PublicProduct;
 type Profile = { id:string; name: string; bio: string; avatar_url: string | null; title_style: string; button_style: string; button_roundness: string; custom_footer: string; affiliate_notice?: boolean };
 
 const buyLabel = (platform: string, en: boolean) => isCommercePlatform(platform) ? `${en ? "Buy on" : "Beli di"} ${platformLabel(platform)}` : en ? "View product" : "Lihat produk";
-export const discount = (item: Product) => { const price = Number(item.price); const before = Number(item.compare_price); return price && before > price ? Math.round((1 - price / before) * 100) : 0; };
 
 function Arrow() { return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>; }
 

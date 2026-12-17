@@ -65,3 +65,10 @@ export function productBadges(items: Pick<Product, "id" | "created_at">[], click
   const popular = new Set([...counts].filter(([id, count]) => shown.has(id) && count >= 2).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([id]) => id));
   return new Map(items.map((item) => [item.id, popular.has(item.id) ? "Popular" : item.created_at && now - Date.parse(item.created_at) < 7 * DAY_MS ? "New" : null] as const));
 }
+
+/** Percent off the original price, or 0 when there is no real discount. */
+export function discountPercent(item: { price: unknown; compare_price: unknown }) {
+  const price = Number(item.price);
+  const before = Number(item.compare_price);
+  return price && before > price ? Math.round((1 - price / before) * 100) : 0;
+}
